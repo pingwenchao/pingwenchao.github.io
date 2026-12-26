@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ping Wenchao — Backend Systems &amp; AI Engineering</title>
+  <meta name="description" content="Personal portfolio of Ping Wenchao, Computer Science undergraduate at Universiti Putra Malaysia focusing on high-concurrency backend systems and production AI engineering." />
+  <meta property="og:title" content="Ping Wenchao — Backend Systems &amp; AI Engineering" />
+  <meta property="og:description" content="High-concurrency distributed backend systems, multi-agent LLM platforms, and pragmatic developer tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pingwenchao.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pw_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" id="brand-home-link">
+        <span class="brand-mark" aria-hidden="true">PW</span>
+        <span data-i18n="brandName">Ping Wenchao</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="#overview" data-i18n="navOverview">Overview</a>
+        <a class="nav-link" href="#work" data-i18n="navWork">Work</a>
+        <a class="nav-link" href="#stack" data-i18n="navStack">Stack</a>
+        <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en-btn" class="lang-btn" aria-pressed="true">EN</button>
+          <button type="button" id="lang-zh-btn" class="lang-btn" aria-pressed="false">中文</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme"></button>
+
+        <a
+          id="nav-github-link"
+          class="icon-btn"
+          href="https://github.com/pingwenchao"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">UNIVERSITI PUTRA MALAYSIA · COMPUTER SCIENCE</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">Ping Wenchao</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Backend Systems &amp; AI Engineering</p>
+          <p class="hero-bio" data-i18n="heroBio">
+            Building high-concurrency distributed services, verifiable multi-agent LLM platforms, and pragmatic developer tools — with reproducible benchmarks, clean architecture, and zero-fluff execution.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-work-btn" class="btn btn-primary" href="#work">
+              <span data-i18n="ctaWork">Selected Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a id="hero-github-btn" class="btn btn-secondary" href="https://github.com/pingwenchao" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="ctaGithub">GitHub Profile</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" id="hero-copy-email-btn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="ctaEmail">Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-avatar-wrap">
+          <img
+            class="hero-avatar"
+            src="https://avatars.githubusercontent.com/u/175645199?v=4"
+            alt="Ping Wenchao"
+            width="108"
+            height="108"
+            loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Overview -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="overviewKicker">Overview</span>
+            <h2 class="section-title" data-i18n="overviewTitle">Engineering Profile</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card span-7">
+            <h3 class="card-label" data-i18n="focusLabel">Core Focus</h3>
+            <div class="focus-grid" id="focus-grid"></div>
+          </article>
+
+          <article class="card span-5">
+            <h3 class="card-label" data-i18n="metricsLabel">Verified Benchmarks &amp; Scale</h3>
+            <div class="metrics-matrix" id="metrics-matrix"></div>
+          </article>
+
+          <article class="card span-5">
+            <h3 class="card-label" data-i18n="eduLabel">Education &amp; Location</h3>
+            <p class="edu-school" data-i18n="eduSchool">Universiti Putra Malaysia (UPM)</p>
+            <p class="edu-degree" data-i18n="eduDegree">B.S. Computer Science · Faculty of Computer Science &amp; IT</p>
+            <div class="meta-strip">
+              <span data-i18n="eduLocation">Kuala Lumpur / Selangor, MY</span>
+              <span class="clock-badge tabular" id="local-clock">--:--:-- MYT</span>
+            </div>
+          </article>
+
+          <article class="card span-7">
+            <h3 class="card-label" data-i18n="shipLabel">Recent Ship Log</h3>
+            <ul class="ship-list" id="ship-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="workKicker">Selected Work</span>
+            <h2 class="section-title" data-i18n="workTitle">Featured Engineering Projects</h2>
+          </div>
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="card archive-box">
+          <h3 class="card-label" data-i18n="archiveLabel">More Repositories &amp; Tools</h3>
+          <div class="archive-list" id="archive-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Stack -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="stackKicker">Capabilities</span>
+            <h2 class="section-title" data-i18n="stackTitle">Engineering Stack</h2>
+          </div>
+        </div>
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="card contact-card">
+          <div class="contact-copy">
+            <h2 data-i18n="contactTitle">Open to Engineering Internships &amp; Collaboration</h2>
+            <p data-i18n="contactDesc">
+              Interested in backend infrastructure, distributed systems, or applied AI engineering roles. Reach out directly via email or explore my code on GitHub.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a id="contact-email-btn" class="btn btn-primary" href="mailto:pingwenchao2003@outlook.com">
+              <span data-i18n="contactEmailBtn">Send Email</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" id="contact-copy-email-btn" class="btn btn-secondary">
+              <span data-i18n="contactCopyBtn">Copy Address</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerNote">Designed &amp; built by Ping Wenchao</span>
+      <div class="footer-links">
+        <a id="footer-profile-link" href="https://github.com/pingwenchao" target="_blank" rel="noopener noreferrer" data-i18n="footerProfile">GitHub Profile</a>
+        <a id="footer-repos-link" href="https://github.com/pingwenchao?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="footerRepos">All Repositories</a>
+        <a href="mailto:pingwenchao2003@outlook.com" class="mono">pingwenchao2003@outlook.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Detail Modal -->
+  <div class="modal-backdrop" id="project-modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
