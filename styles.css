@@ -1038,6 +1038,36 @@ button {
   font-weight: 600;
 }
 
+.modal-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preview-figure {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.preview-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.preview-caption {
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
 .modal-actions {
   margin-top: 24px;
   padding-top: 18px;
@@ -1129,6 +1159,10 @@ button {
 
   .contact-card {
     padding: 24px;
+  }
+
+  .modal-previews {
+    grid-template-columns: 1fr;
   }
 }
 

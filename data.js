@@ -5,12 +5,12 @@ window.PORTFOLIO_DATA = {
     en: {
       title: "Ping Wenchao — Backend Systems & AI Engineering",
       description:
-        "Personal portfolio of Ping Wenchao, Computer Science undergraduate at Universiti Putra Malaysia focusing on high-concurrency backend systems and production AI engineering.",
+        "Ping Wenchao — Computer Science at Universiti Putra Malaysia. Backend systems, distributed ledgers, and AI engineering.",
     },
     zh: {
       title: "平文超 (Ping Wenchao) — 后端架构与 AI 工程",
       description:
-        "平文超个人作品集主页：马来西亚博特拉大学计算机科学本科在读，专注于高并发分布式后端架构、多智能体 AI 工程与跨端应用研发。",
+        "平文超个人主页：马来西亚博特拉大学计算机科学在读，专注高并发后端架构与 AI 工程。",
     },
   },
 
@@ -25,9 +25,9 @@ window.PORTFOLIO_DATA = {
       heroTitle: "Ping Wenchao",
       heroSubtitle: "Backend Systems & AI Engineering",
       heroBio:
-        "Building high-concurrency distributed services, verifiable multi-agent LLM platforms, and pragmatic developer tools — with reproducible benchmarks, clean architecture, and zero-fluff execution.",
+        "Building high-concurrency distributed services, multi-agent LLM platforms, and developer tools.",
       ctaWork: "Selected Work",
-      ctaGithub: "GitHub Profile",
+      ctaGithub: "GitHub",
       ctaEmail: "Copy Email",
       overviewKicker: "Overview",
       overviewTitle: "Engineering Profile",
@@ -35,18 +35,18 @@ window.PORTFOLIO_DATA = {
       focusItems: [
         {
           title: "Distributed Backend Systems",
-          desc: "Strong-consistency double-entry ledgers, atomic Redis Lua scripts, Kafka KRaft batched pipelines, and concurrency verification under chaos.",
+          desc: "Strong-consistency double-entry ledgers, atomic Redis Lua scripts, Kafka KRaft batched pipelines, and concurrency verification.",
         },
         {
-          title: "Production AI & Agent Engineering",
-          desc: "LangGraph multi-agent orchestration, Hybrid BM25 + pgvector RAG, SSRF-hardened MCP tool execution, and low-latency streaming voice pipelines.",
+          title: "AI & Agent Engineering",
+          desc: "LangGraph multi-agent orchestration, Hybrid BM25 + pgvector RAG, SSRF-hardened MCP tooling, and streaming voice pipelines.",
         },
       ],
-      metricsLabel: "Verified Benchmarks & Scale",
+      metricsLabel: "Benchmarks & Scale",
       metrics: [
         {
           value: "8,023 TPS",
-          desc: "LedgerFlow k6 load · P99 38.14 ms",
+          desc: "LedgerFlow k6 · P99 38.14 ms",
           href: "https://github.com/pingwenchao/LedgerFlow",
         },
         {
@@ -60,7 +60,7 @@ window.PORTFOLIO_DATA = {
           href: "https://github.com/pingwenchao/CCS4406_Group_Project_Tmall",
         },
         {
-          value: "15+ Repos",
+          value: "15+ Projects",
           desc: "Backend · AI Agents · Flutter",
           href: "https://github.com/pingwenchao?tab=repositories",
         },
@@ -69,35 +69,39 @@ window.PORTFOLIO_DATA = {
       eduSchool: "Universiti Putra Malaysia (UPM)",
       eduDegree: "B.S. Computer Science · Faculty of Computer Science & IT",
       eduLocation: "Kuala Lumpur / Selangor, MY",
-      shipLabel: "Recent Ship Log",
+      shipLabel: "Recent Releases",
       ships: [
         {
           repo: "SpendWise",
-          note: "Mint Aura v3 UI, Family Groups AA sync & Release APK CI",
-          tag: "v3.0.0",
-          href: "https://github.com/pingwenchao/Group2_SpendWise/releases",
-        },
-        {
-          repo: "DeAI",
-          note: "Best-of-N refiner, voice fingerprint & lossless .docx patcher",
-          tag: "v3.0.0",
-          href: "https://github.com/pingwenchao/deai/releases",
+          repoName: "Group2_SpendWise",
+          note: "Mint Aura v3 UI, TTS & quota fixes, automated Release APK",
+          tag: "v3.0.1",
+          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
         },
         {
           repo: "Doraemon AI",
-          note: "Milestones 1–4: streaming voice, MCP pocket & Electron pet",
-          tag: "M1–M4",
-          href: "https://github.com/pingwenchao/doraemon-ai",
+          repoName: "doraemon-ai",
+          note: "Initial v1.0.0 release: streaming voice, MCP pocket, Electron pet & CI",
+          tag: "v1.0.0",
+          href: "https://github.com/pingwenchao/doraemon-ai/releases/tag/v1.0.0",
+        },
+        {
+          repo: "DeAI",
+          repoName: "deai",
+          note: "Best-of-N refiner, voice fingerprint & lossless .docx patcher",
+          tag: "v3.0.0",
+          href: "https://github.com/pingwenchao/deai/releases/tag/v3.0.0",
         },
         {
           repo: "HirePilot",
+          repoName: "HirePilot",
           note: "Online Eval A/B arena, SSRF webhooks & 6-job-family engine",
-          tag: "v5.x",
-          href: "https://github.com/pingwenchao/HirePilot",
+          tag: "Live",
+          href: "https://hire-pilot-coral.vercel.app",
         },
       ],
       workKicker: "Selected Work",
-      workTitle: "Featured Engineering Projects",
+      workTitle: "Featured Projects",
       filters: [
         { id: "all", label: "All" },
         { id: "ai", label: "AI & Agents" },
@@ -107,20 +111,24 @@ window.PORTFOLIO_DATA = {
       btnDetails: "Architecture",
       btnRepo: "GitHub",
       btnLive: "Live Demo",
-      archiveLabel: "More Repositories & Tools",
-      stackKicker: "Capabilities",
-      stackTitle: "Engineering Stack",
-      contactTitle: "Open to Engineering Internships & Collaboration",
+      btnRelease: "Release",
+      btnCopyLink: "Copy Link",
+      archiveLabel: "More Repositories",
+      stackKicker: "Stack",
+      stackTitle: "Technologies",
+      contactTitle: "Get in Touch",
       contactDesc:
-        "Interested in backend infrastructure, distributed systems, or applied AI engineering roles. Reach out directly via email or explore my code on GitHub.",
+        "Open to backend infrastructure, distributed systems, and AI engineering internships or collaboration.",
       contactEmailBtn: "Send Email",
-      contactCopyBtn: "Copy Address",
-      footerNote: "Designed & built by Ping Wenchao",
-      footerProfile: "GitHub Profile",
-      footerRepos: "All Repositories",
+      contactCopyBtn: "Copy Email",
+      footerNote: "© 2026 Ping Wenchao",
+      footerProfile: "GitHub",
+      footerRepos: "Repositories",
       toastCopied: "Email copied: pingwenchao2003@outlook.com",
+      toastLinkCopied: "Project link copied",
       modalArchHeading: "Architecture & Key Decisions",
       modalOutcomesHeading: "Verified Outcomes",
+      modalPreviewHeading: "Visual Previews",
       modalStackHeading: "Tech Stack",
       modalCloseLabel: "Close dialog",
     },
@@ -135,9 +143,9 @@ window.PORTFOLIO_DATA = {
       heroTitle: "平文超",
       heroSubtitle: "后端架构与 AI 工程方向",
       heroBio:
-        "专注于构建高并发分布式后端服务、可验证的多智能体 LLM 平台与务实的开发者工具——强调可复现的压测数据、清晰的系统边界与端到端工程交付。",
-      ctaWork: "浏览代表项目",
-      ctaGithub: "GitHub 主页",
+        "专注于高并发分布式后端服务、多智能体 LLM 平台与开发者工具。",
+      ctaWork: "代表项目",
+      ctaGithub: "GitHub",
       ctaEmail: "复制邮箱",
       overviewKicker: "Overview",
       overviewTitle: "工程画像",
@@ -145,18 +153,18 @@ window.PORTFOLIO_DATA = {
       focusItems: [
         {
           title: "高并发与分布式后端",
-          desc: "强一致复式记账引擎、Redis 原子 Lua 脚本、Kafka KRaft 批量持久化链路，以及基于 Testcontainers 的高并发竞态与混沌测试。",
+          desc: "强一致复式记账引擎、Redis 原子 Lua 脚本、Kafka KRaft 批量持久化链路与并发竞态验证。",
         },
         {
-          title: "生产级 AI 与智能体工程",
-          desc: "LangGraph 多智能体编排、BM25 + pgvector 混合检索 RAG、SSRF 加固 MCP 工具调用，以及低延迟流式语音交互管道。",
+          title: "AI 与智能体工程",
+          desc: "LangGraph 多智能体编排、BM25 + pgvector 混合检索 RAG、SSRF 加固 MCP 工具链与流式语音管道。",
         },
       ],
-      metricsLabel: "可验证工程指标",
+      metricsLabel: "工程指标与规模",
       metrics: [
         {
           value: "8,023 TPS",
-          desc: "LedgerFlow k6 压测 · P99 38.14 ms",
+          desc: "LedgerFlow k6 · P99 38.14 ms",
           href: "https://github.com/pingwenchao/LedgerFlow",
         },
         {
@@ -170,7 +178,7 @@ window.PORTFOLIO_DATA = {
           href: "https://github.com/pingwenchao/CCS4406_Group_Project_Tmall",
         },
         {
-          value: "15+ 仓库",
+          value: "15+ 项目",
           desc: "后端系统 · AI Agent · Flutter",
           href: "https://github.com/pingwenchao?tab=repositories",
         },
@@ -179,35 +187,39 @@ window.PORTFOLIO_DATA = {
       eduSchool: "马来西亚博特拉大学（UPM）",
       eduDegree: "计算机科学本科 · 计算机科学与信息技术学院",
       eduLocation: "马来西亚 · 吉隆坡 / 雪兰莪",
-      shipLabel: "近期迭代记录",
+      shipLabel: "近期发布",
       ships: [
         {
           repo: "SpendWise",
-          note: "Mint Aura v3 视觉重构、家庭群组 AA 同步与自动发版 APK",
-          tag: "v3.0.0",
-          href: "https://github.com/pingwenchao/Group2_SpendWise/releases",
-        },
-        {
-          repo: "DeAI",
-          note: "Best-of-N 精炼、个人声纹指纹与无损 Word 修订模式回填",
-          tag: "v3.0.0",
-          href: "https://github.com/pingwenchao/deai/releases",
+          repoName: "Group2_SpendWise",
+          note: "Mint Aura v3 界面、TTS 与配额修复、自动发布 APK",
+          tag: "v3.0.1",
+          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
         },
         {
           repo: "Doraemon AI",
-          note: "完成 M1–M4：流式语音、MCP 四次元口袋与 Electron 桌宠",
-          tag: "M1–M4",
-          href: "https://github.com/pingwenchao/doraemon-ai",
+          repoName: "doraemon-ai",
+          note: "首版 v1.0.0 发布：流式语音、MCP 四次元口袋、Electron 桌宠与 CI",
+          tag: "v1.0.0",
+          href: "https://github.com/pingwenchao/doraemon-ai/releases/tag/v1.0.0",
+        },
+        {
+          repo: "DeAI",
+          repoName: "deai",
+          note: "Best-of-N 精炼、个人声纹指纹与无损 Word 修订模式回填",
+          tag: "v3.0.0",
+          href: "https://github.com/pingwenchao/deai/releases/tag/v3.0.0",
         },
         {
           repo: "HirePilot",
+          repoName: "HirePilot",
           note: "在线评测 A/B Arena、SSRF Webhook 与六大岗位体系",
-          tag: "v5.x",
-          href: "https://github.com/pingwenchao/HirePilot",
+          tag: "在线演示",
+          href: "https://hire-pilot-coral.vercel.app",
         },
       ],
       workKicker: "Selected Work",
-      workTitle: "核心工程代表作",
+      workTitle: "核心代表项目",
       filters: [
         { id: "all", label: "全部" },
         { id: "ai", label: "AI 与智能体" },
@@ -217,20 +229,24 @@ window.PORTFOLIO_DATA = {
       btnDetails: "架构详情",
       btnRepo: "GitHub",
       btnLive: "在线演示",
-      archiveLabel: "更多开源仓库与效率工具",
-      stackKicker: "Capabilities",
-      stackTitle: "工程技术栈",
-      contactTitle: "欢迎交流技术合作与后端 / AI 实习机会",
+      btnRelease: "版本发布",
+      btnCopyLink: "复制链接",
+      archiveLabel: "更多仓库与工具",
+      stackKicker: "Stack",
+      stackTitle: "技术栈",
+      contactTitle: "联系方式",
       contactDesc:
-        "持续关注高并发后端基础设施、分布式系统与 AI 工程落地岗位。欢迎直接邮件联系，或在 GitHub 上查看完整源码与测试报告。",
+        "欢迎交流后端基础设施、分布式系统与 AI 工程相关的实习或合作机会。",
       contactEmailBtn: "发送邮件",
       contactCopyBtn: "复制邮箱",
-      footerNote: "由 Ping Wenchao 设计与构建",
-      footerProfile: "GitHub 主页",
+      footerNote: "© 2026 平文超",
+      footerProfile: "GitHub",
       footerRepos: "全部仓库",
       toastCopied: "已复制邮箱：pingwenchao2003@outlook.com",
+      toastLinkCopied: "已复制项目直达链接",
       modalArchHeading: "系统架构与核心设计",
       modalOutcomesHeading: "量化成果与工程验证",
+      modalPreviewHeading: "效果预览",
       modalStackHeading: "技术栈",
       modalCloseLabel: "关闭窗口",
     },
@@ -239,10 +255,12 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "ledgerflow",
+      repoName: "LedgerFlow",
       category: "backend",
       layout: "wide",
       repoUrl: "https://github.com/pingwenchao/LedgerFlow",
       liveUrl: null,
+      liveType: null,
       badge: { en: "Java 17 · CI Passing", zh: "Java 17 · CI 通过" },
       catLabel: { en: "Distributed Backend", zh: "分布式后端" },
       title: { en: "LedgerFlow", zh: "LedgerFlow 分布式计费与账本引擎" },
@@ -265,7 +283,7 @@ window.PORTFOLIO_DATA = {
           outcomes: [
             "Sustained <strong>8,023.39 TPS</strong> at <strong>38.14 ms P99</strong> over a 60s / 200-VU k6 benchmark.",
             "<strong>84/84 Testcontainers</strong> concurrent race, chaos, and HTTP contract tests passing in GitHub Actions CI.",
-            "Full Micrometer + Prometheus + pre-provisioned Grafana observability stack with OpenAPI / Swagger UI.",
+            "Micrometer + Prometheus + pre-provisioned Grafana observability stack with OpenAPI / Swagger UI.",
           ],
         },
         zh: {
@@ -285,11 +303,13 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "hirepilot",
+      repoName: "HirePilot",
       category: "ai",
       layout: "wide",
       repoUrl: "https://github.com/pingwenchao/HirePilot",
-      liveUrl: null,
-      badge: { en: "Multi-Agent · CI Passing", zh: "多智能体 · CI 通过" },
+      liveUrl: "https://hire-pilot-coral.vercel.app",
+      liveType: "live",
+      badge: { en: "Multi-Agent · Live", zh: "多智能体 · 已部署" },
       catLabel: { en: "AI Platform · Full-Stack", zh: "AI 平台 · 全栈" },
       title: { en: "HirePilot", zh: "HirePilot 多智能体简历筛选与反注水平台" },
       desc: {
@@ -306,24 +326,24 @@ window.PORTFOLIO_DATA = {
           arch: [
             "<strong>4-Node LangGraph State Machine:</strong> Planner (batch-cached JD rubric) → Analyzer (Tier-1 LLM + Hybrid RAG + calibration memory) → Verifier (IP-pinned SSRF-hardened GitHub MCP check) → Reflector critic with bounded self-correction loops.",
             "<strong>Zero-Loss Async Queue:</strong> FastAPI gateway hashes uploads into Redis L1 parse cache and dispatches jobs via Redis Streams (<code>XREADGROUP</code> / <code>XAUTOCLAIM</code> / DLQ) with real-time SSE progress streaming.",
-            "<strong>Enterprise & Evaluation Suite:</strong> 6 universal job families, blind screening mode, online eval A/B arena dashboard, workspace RBAC, SSRF-hardened webhooks, and bilingual EN/ZH Next.js 15 UI.",
+            "<strong>Enterprise & Evaluation Suite:</strong> 6 universal job families, blind screening mode, online eval A/B arena dashboard, workspace RBAC, SSRF-hardened webhooks, and Next.js 15 UI.",
           ],
           outcomes: [
             "<strong>183 automated tests</strong> and 13 SQL migrations verified continuously in GitHub Actions CI.",
             "Tiered LLM routing with sliding-window circuit breaker prevents cascading provider failures.",
-            "GitHub commit authorship verification detects resume inflation against verifiable code evidence.",
+            "Live production frontend deployed on Vercel at <code>hire-pilot-coral.vercel.app</code>.",
           ],
         },
         zh: {
           arch: [
             "<strong>LangGraph 四节点状态机：</strong>Planner（批次缓存 JD 评分标准）→ Analyzer（轻量模型 + 混合 RAG + 人工校准记忆）→ Verifier（IP 固定防 SSRF 的 GitHub MCP 核验）→ Reflector 批判审校与受控重评闭环。",
             "<strong>零丢失异步队列：</strong>FastAPI 网关对上传文件做 SHA-256 解析缓存，经 Redis Streams（<code>XREADGROUP</code> / <code>XAUTOCLAIM</code> / DLQ）调度并发 Worker，并通过 SSE 实时推送进度。",
-            "<strong>企业级与评测体系：</strong>支持 6 大通用岗位族、盲评模式、在线模型/Rubric A/B Arena 评测看板、团队 RBAC、SSRF 加固 Webhook 及中英双语 Next.js 15 前端。",
+            "<strong>企业级与评测体系：</strong>支持 6 大通用岗位族、盲评模式、在线模型/Rubric A/B Arena 评测看板、团队 RBAC、SSRF 加固 Webhook 与 Next.js 15 前端。",
           ],
           outcomes: [
             "累计 <strong>183 项自动化测试</strong>与 13 份数据库迁移脚本，持续通过 GitHub Actions CI。",
             "内置分级 LLM 路由与滑动窗口熔断器，有效抵御上游模型限流与超时。",
-            "结合 GitHub 提交归属校验实现简历“反注水”，输出可追溯的代码级证据。",
+            "前端已部署至 Vercel（<code>hire-pilot-coral.vercel.app</code>）可直接访问。",
           ],
         },
       },
@@ -331,15 +351,17 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "deai",
+      repoName: "deai",
       category: "ai",
       layout: "third",
       repoUrl: "https://github.com/pingwenchao/deai",
-      liveUrl: "https://github.com/pingwenchao/deai/releases",
+      liveUrl: "https://github.com/pingwenchao/deai/releases/tag/v3.0.0",
+      liveType: "release",
       badge: { en: "v3.0.0 · ★1", zh: "v3.0.0 · ★1" },
       catLabel: { en: "Agent Skill · NLP", zh: "Agent Skill · NLP" },
-      title: { en: "DeAI", zh: "DeAI 双语降 AI 率与文风重构工具链" },
+      title: { en: "DeAI", zh: "DeAI 降 AI 率与文风重构工具链" },
       desc: {
-        en: "Zero-dependency bilingual (EN/ZH) Agent Skill for Claude Code, Codex, Cursor, and Antigravity to eliminate AI writing patterns while locking 100% factual fidelity.",
+        en: "Zero-dependency Agent Skill for Claude Code, Codex, Cursor, and Antigravity to eliminate AI writing patterns while locking 100% factual fidelity.",
         zh: "面向 Claude Code / Codex / Cursor / Antigravity 的零第三方依赖中英双语 Skill，去除 AI 腔同时 100% 锁死事实数据与专业术语。",
       },
       proof: {
@@ -347,6 +369,16 @@ window.PORTFOLIO_DATA = {
         zh: "零依赖 Python · Fast-DetectGPT 曲率热力图 · 无损 Word 修订模式回填",
       },
       tags: ["Python", "Zero-Deps", "NLP", "LaTeX AST", ".docx XML"],
+      previews: [
+        {
+          src: "https://raw.githubusercontent.com/pingwenchao/deai/main/assets/ppl-heatmap-preview.png",
+          caption: { en: "Sentence Predictability Heatmap", zh: "逐句热点热力图" },
+        },
+        {
+          src: "https://raw.githubusercontent.com/pingwenchao/deai/main/assets/verify-diff-preview.png",
+          caption: { en: "Side-by-Side Verification Diff Gate", zh: "并排 Diff 与门禁报告" },
+        },
+      ],
       details: {
         en: {
           arch: [
@@ -355,8 +387,8 @@ window.PORTFOLIO_DATA = {
             "<strong>Document-Native Pipelines:</strong> Native LaTeX (<code>.tex</code>) AST protected-span locking and lossless Microsoft Word (<code>.docx</code>) Track Changes (<code>&lt;w:ins&gt;</code>/<code>&lt;w:del&gt;</code>) XML patcher.",
           ],
           outcomes: [
-            "Published <strong>v3.0.0</strong> with reproducible 10-case bilingual benchmark corpus and CI validation gate.",
-            "Generates interactive HTML perplexity heatmaps and side-by-side verification diff reports with zero external pip installs.",
+            "Published <strong>v3.0.0</strong> with reproducible 10-case benchmark corpus and CI validation gate.",
+            "Generates interactive HTML perplexity heatmaps and side-by-side verification diff reports with zero pip installs.",
           ],
         },
         zh: {
@@ -375,11 +407,13 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "doraemon-ai",
+      repoName: "doraemon-ai",
       category: "ai",
       layout: "third",
       repoUrl: "https://github.com/pingwenchao/doraemon-ai",
-      liveUrl: null,
-      badge: { en: "Milestones 1–4", zh: "M1–M4 全量落地" },
+      liveUrl: "https://github.com/pingwenchao/doraemon-ai/releases/tag/v1.0.0",
+      liveType: "release",
+      badge: { en: "v1.0.0 · CI Passing", zh: "v1.0.0 · CI 通过" },
       catLabel: { en: "Voice AI · Desktop", zh: "语音 AI · 桌面伴侣" },
       title: { en: "Doraemon AI", zh: "Doraemon AI 哆啦A梦桌宠伴侣" },
       desc: {
@@ -387,8 +421,8 @@ window.PORTFOLIO_DATA = {
         zh: "前后端与硬件解耦的自研 AI 哆啦A梦伴侣，具备低延迟流式语音对话、语义长期记忆、情绪状态机与 MCP 四次元口袋道具生态。",
       },
       proof: {
-        en: "SenseVoice/VAD · Streaming TTS · MCP Pocket · Electron + Pi/ESP32 protocol",
-        zh: "SenseVoice/VAD · 流式 TTS · MCP 道具 · Electron + 树莓派/ESP32 协议",
+        en: "v1.0.0 · SenseVoice/VAD · Streaming TTS · Electron + Pi/ESP32 protocol",
+        zh: "v1.0.0 · SenseVoice/VAD · 流式 TTS · Electron + 树莓派/ESP32 协议",
       },
       tags: ["Python", "FastAPI", "WebSocket", "MCP", "Electron", "Three.js"],
       details: {
@@ -399,8 +433,8 @@ window.PORTFOLIO_DATA = {
             "<strong>Multi-Embodiment Clients:</strong> Transparent borderless Electron desktop pet supporting SVG / 3D (VRM/GLB) / Live2D avatars plus a unified hardware WebSocket protocol for Raspberry Pi & ESP32.",
           ],
           outcomes: [
-            "Completed all <strong>4 roadmap milestones</strong> (Issues #1–#8 closed) spanning voice, memory, desktop, and hardware layers.",
-            "Persistent SQLite + semantic memory with automated daily observation diary and proactive scheduled reminders.",
+            "Released <strong>v1.0.0</strong> with GitHub Actions CI passing across all 4 roadmap milestones (Issues #1–#8).",
+            "Persistent SQLite + semantic memory with automated daily observation diary and proactive reminders.",
           ],
         },
         zh: {
@@ -410,7 +444,7 @@ window.PORTFOLIO_DATA = {
             "<strong>多端虚拟/实体躯体：</strong>Electron 透明无边框悬浮桌宠支持 SVG / 3D (Three.js/VRM/GLB) / Live2D 切换，并预留树莓派 / ESP32 硬件客户端统一协议。",
           ],
           outcomes: [
-            "4 大阶段里程碑（Milestone 1–4，Issue #1–#8）全部完成落地。",
+            "已正式发布 <strong>v1.0.0</strong> 并接入 GitHub Actions CI，4 大里程碑（Issue #1–#8）全部完成。",
             "具备 SQLite + 语义向量长期记忆、每日观察日记与定时主动关怀提醒机制。",
           ],
         },
@@ -419,11 +453,13 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "spendwise",
+      repoName: "Group2_SpendWise",
       category: "apps",
       layout: "third",
       repoUrl: "https://github.com/pingwenchao/Group2_SpendWise",
-      liveUrl: "https://github.com/pingwenchao/Group2_SpendWise/releases",
-      badge: { en: "v3.0.0 · APK CI/CD", zh: "v3.0.0 · 自动构建" },
+      liveUrl: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
+      liveType: "release",
+      badge: { en: "v3.0.1 · APK CI", zh: "v3.0.1 · 自动发版" },
       catLabel: { en: "Mobile · Fintech", zh: "移动应用 · 个人财务" },
       title: { en: "SpendWise", zh: "SpendWise 离线优先学生财务应用" },
       desc: {
@@ -431,8 +467,8 @@ window.PORTFOLIO_DATA = {
         zh: "离线优先的 Flutter 学生财务与小票管理应用，基于 SQLite 本地主库 + Firebase 云同步，内置 Gemini 2.5 Flash AI 顾问与家庭群组 AA 分账。",
       },
       proof: {
-        en: "8 Currencies · Gemini Receipt OCR · Firestore RBAC · Auto Release APK CI",
-        zh: "8 国货币换算 · Gemini 小票识别 · Firestore 安全规则 · 自动发布 APK",
+        en: "v3.0.1 · 8 Currencies · Gemini Receipt OCR · Auto Release APK CI",
+        zh: "v3.0.1 · 8 国货币 · Gemini 小票识别 · 自动发布 Release APK",
       },
       tags: ["Flutter", "Dart", "SQLite", "Firebase", "Gemini 2.5", "GitHub Actions"],
       details: {
@@ -440,11 +476,11 @@ window.PORTFOLIO_DATA = {
           arch: [
             "<strong>Offline-First Sync Engine:</strong> Integer-sen SQLite v4 primary ledger with deterministic UUID v5 defaults, conflict-safe Cloud Firestore sync, and progressive &lt;150 KB receipt thumbnail compression.",
             "<strong>AI Financial Advisor & OCR:</strong> PII-free ledger context builder powers Gemini 2.5 Flash multi-turn Q&A and 1-tap receipt auto-fill, with automatic Offline Smart Mode fallback.",
-            "<strong>Collaborative Finance & Release Automation:</strong> Real-time Family Groups with hardened Firestore rules, AA bill splitting, 8-currency live/offline FX, Mint Aura v3 UI, and 2-stage CI publishing versioned APKs to GitHub Releases.",
+            "<strong>Collaborative Finance & Release Automation:</strong> Real-time Family Groups with hardened Firestore rules, AA bill splitting, 8-currency FX, Mint Aura v3 UI, and 2-stage CI publishing versioned APKs.",
           ],
           outcomes: [
-            "Shipped <strong>v3.0.0</strong> with automated GitHub Actions Release APK distribution and 100% passing CI pipeline.",
-            "Complete bilingual (EN / ZH) localization including accessible Text-to-Speech monthly summaries.",
+            "Shipped <strong>v3.0.1</strong> with unified icons, navigation-aware TTS stop, BYOK UID fix, and automated Release APK CI.",
+            "Accessible Text-to-Speech monthly summaries and multi-currency export (CSV / PDF).",
           ],
         },
         zh: {
@@ -454,8 +490,8 @@ window.PORTFOLIO_DATA = {
             "<strong>协作分账与自动化发布：</strong>实时家庭群组与加固 Firestore 规则、AA 账单分摊、8 币种汇率换算、Mint Aura v3 视觉设计，以及两阶段 CI 自动打包发布版本化 APK。",
           ],
           outcomes: [
-            "已迭代发布至 <strong>v3.0.0</strong>，GitHub Actions CI/CD 持续通过并自动分发 Release APK。",
-            "完整支持中英双语本地化与无障碍月度语音财务播报（TTS）。",
+            "已迭代至 <strong>v3.0.1</strong>，修复切页语音停止与 BYOK UID 隔离，CI/CD 自动分发 Release APK。",
+            "支持无障碍月度语音财务播报（TTS）与多币种 CSV / PDF 导出。",
           ],
         },
       },
@@ -463,15 +499,17 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "tmall-lakehouse",
+      repoName: "CCS4406_Group_Project_Tmall",
       category: "backend",
       layout: "full",
       repoUrl: "https://github.com/pingwenchao/CCS4406_Group_Project_Tmall",
       liveUrl: "https://ccs4406groupprojecttmall-vw59rpxdchtafvhtrftavg.streamlit.app/",
+      liveType: "live",
       badge: { en: "Live BI Dashboard", zh: "在线 BI 看板" },
       catLabel: { en: "Big Data · Lakehouse", zh: "大数据 · 湖仓一体" },
       title: { en: "Tmall Double-11 Repeat-Buyer Lakehouse", zh: "天猫双十一复购预测大数据湖仓平台" },
       desc: {
-        en: "End-to-end Big Data analytics pipeline built on Medallion Parquet Data Lake, Apache Spark 3.5 MLlib, MongoDB 7.0 / Atlas, and a live 6-tab Streamlit executive BI dashboard.",
+        en: "End-to-end Big Data analytics pipeline built on Medallion Parquet Data Lake, Apache Spark 3.5 MLlib, MongoDB 7.0 / Atlas, and a 6-tab Streamlit executive BI dashboard.",
         zh: "端到端大数据分析与复购预测管道，贯通 Medallion Parquet 湖仓、Apache Spark 3.5 MLlib、MongoDB 7.0 / Atlas 与 6 页签在线 Streamlit 决策 BI 看板。",
       },
       proof: {
@@ -484,7 +522,7 @@ window.PORTFOLIO_DATA = {
           arch: [
             "<strong>Medallion Bronze → Silver → Gold Lakehouse:</strong> Explicit StructType PySpark ingestion into monthly Snappy Parquet partitions, full null/duplicate/leakage audit (excluding post-Nov-11 clicks), producing a 260,864 × 36 zero-null Gold feature matrix.",
             "<strong>Leakage-Free Modeling & Segmentation:</strong> Buyer-disjoint 60/20/20 split across Logistic Regression, Random Forest, and GBT classifiers with demographic ablation, 1,000× buyer-level Bootstrap 95% CIs, and K-Means persona clustering.",
-            "<strong>Live Cloud BI Serving:</strong> Publishes 5 indexed MongoDB Atlas collections (212k user profiles + 52k scored pairs) serving a live 6-tab Streamlit + Plotly executive dashboard with real-time cohort filtering and What-If attribution.",
+            "<strong>Cloud BI Serving:</strong> Publishes 5 indexed MongoDB Atlas collections (212k user profiles + 52k scored pairs) serving a 6-tab Streamlit + Plotly dashboard with cohort filtering and What-If attribution.",
           ],
           outcomes: [
             "Processed <strong>54.93M user behavior events</strong> cleanly from SHA-256 verified raw archive to cloud BI serving.",
@@ -512,7 +550,7 @@ window.PORTFOLIO_DATA = {
       url: "https://github.com/pingwenchao/hire-candidate-grabber",
       lang: "JavaScript",
       desc: {
-        en: "Tampermonkey automation userscript for Feishu Hire — reduces 100-candidate logging from ~30 min to 1–2 min with JSON/CSV export & resume-from-checkpoint.",
+        en: "Tampermonkey userscript for Feishu Hire — reduces 100-candidate logging from ~30 min to 1–2 min with JSON/CSV export & checkpoint resume.",
         zh: "飞书招聘候选人一键采集油猴脚本，支持断点续抓、联系方式补全与 JSON/CSV 导出，将 100 人录入耗时从 30 分钟缩至 1–2 分钟。",
       },
     },

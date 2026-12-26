@@ -1,4 +1,4 @@
-/* Interactive controller for Ping Wenchao's bilingual portfolio */
+/* Interactive controller for Ping Wenchao's portfolio */
 
 (function () {
   "use strict";
@@ -11,6 +11,7 @@
     theme: document.documentElement.getAttribute("data-theme") || "light",
     filter: "all",
     activeProjectId: null,
+    liveMeta: null,
   };
 
   let toastTimer = null;
@@ -86,6 +87,43 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getLiveRepoMeta(repoName) {
+    if (!state.liveMeta || !state.liveMeta.repos || !repoName) return null;
+    return state.liveMeta.repos[repoName] || null;
+  }
+
+  function resolveBadge(project, lang) {
+    const live = getLiveRepoMeta(project.repoName);
+    if (!live) return project.badge[lang];
+
+    const parts = [];
+    if (live.latestRelease) {
+      parts.push(live.latestRelease);
+    } else {
+      return project.badge[lang];
+    }
+    if (typeof live.stars === "number" && live.stars > 0) {
+      parts.push(`★${live.stars}`);
+    } else if (project.id === "spendwise") {
+      parts.push(lang === "zh" ? "自动发版" : "APK CI");
+    } else {
+      parts.push(lang === "zh" ? "CI 通过" : "CI Passing");
+    }
+    return parts.join(" · ");
+  }
+
+  function resolveLiveUrl(project) {
+    const live = getLiveRepoMeta(project.repoName);
+    if (project.liveType === "release" && live && live.releaseUrl) {
+      return live.releaseUrl;
+    }
+    return project.liveUrl;
+  }
+
+  function resolveLiveLabel(project, t) {
+    return project.liveType === "release" ? t.btnRelease : t.btnLive;
+  }
+
   function renderTextBindings() {
     const t = DATA.ui[state.lang];
     const meta = DATA.meta[state.lang];
@@ -107,7 +145,6 @@
     if (btnEn) btnEn.setAttribute("aria-pressed", String(state.lang === "en"));
     if (btnZh) btnZh.setAttribute("aria-pressed", String(state.lang === "zh"));
 
-    // Update GitHub Profile README link language seamlessly
     const profileUrl =
       state.lang === "zh"
         ? "https://github.com/pingwenchao/pingwenchao/blob/main/README.zh-CN.md"
@@ -148,16 +185,19 @@
     const shipEl = document.getElementById("ship-list");
     if (shipEl) {
       shipEl.innerHTML = t.ships
-        .map(
-          (s) => `
+        .map((s) => {
+          const live = getLiveRepoMeta(s.repoName);
+          const tag = live && live.latestRelease ? live.latestRelease : s.tag;
+          const href = live && live.releaseUrl && s.repoName !== "HirePilot" ? live.releaseUrl : s.href;
+          return `
           <li class="ship-row">
             <div class="ship-main">
-              <a class="ship-repo" href="${s.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.repo)}</a>
+              <a class="ship-repo" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.repo)}</a>
               <span class="ship-note">${escapeHtml(s.note)}</span>
             </div>
-            <span class="ship-tag">${escapeHtml(s.tag)}</span>
-          </li>`
-        )
+            <span class="ship-tag">${escapeHtml(tag)}</span>
+          </li>`;
+        })
         .join("");
     }
   }
@@ -224,9 +264,13 @@
           .map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`)
           .join("");
 
-        const liveLinkHtml = p.liveUrl
-          ? `<a class="text-link text-link-accent" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnLive)} ↗</a>`
+        const liveUrl = resolveLiveUrl(p);
+        const liveLabel = resolveLiveLabel(p, t);
+        const liveLinkHtml = liveUrl
+          ? `<a class="text-link text-link-accent" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(liveLabel)} ↗</a>`
           : "";
+
+        const badgeText = resolveBadge(p, lang);
 
         const bodyHtml = isFull
           ? `
@@ -253,7 +297,7 @@
             <div>
               <div class="project-top">
                 <span class="project-cat">${escapeHtml(p.catLabel[lang])}</span>
-                <span class="project-badge">${escapeHtml(p.badge[lang])}</span>
+                <span class="project-badge">${escapeHtml(badgeText)}</span>
               </div>
               ${bodyHtml}
             </div>
@@ -316,9 +360,23 @@
       .join("");
   }
 
-  function openProjectModal(projectId, triggerEl) {
+  function updateProjectHash(projectId) {
+    try {
+      const url = new URL(window.location.href);
+      url.hash = projectId ? `project=${projectId}` : "";
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  function openProjectModal(projectId, triggerEl, syncHash = true) {
+    const exists = DATA.projects.some((p) => p.id === projectId);
+    if (!exists) return;
+
     state.activeProjectId = projectId;
     lastFocusedEl = triggerEl || document.activeElement;
+    if (syncHash) updateProjectHash(projectId);
     renderModalContent();
 
     const backdrop = document.getElementById("project-modal-backdrop");
@@ -331,8 +389,11 @@
     }
   }
 
-  function closeProjectModal() {
+  function closeProjectModal(syncHash = true) {
     state.activeProjectId = null;
+    if (syncHash && window.location.hash.startsWith("#project=")) {
+      updateProjectHash(null);
+    }
     const backdrop = document.getElementById("project-modal-backdrop");
     if (backdrop) {
       backdrop.classList.remove("open");
@@ -341,6 +402,16 @@
     }
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
       lastFocusedEl.focus();
+    }
+  }
+
+  function checkDeepLinkHash() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#project=([a-z0-9-]+)$/i);
+    if (match) {
+      openProjectModal(match[1], null, false);
+    } else if (state.activeProjectId && !hash.startsWith("#project=")) {
+      closeProjectModal(false);
     }
   }
 
@@ -355,14 +426,37 @@
     const container = document.getElementById("project-modal-body");
     if (!container) return;
 
-    const liveBtn = project.liveUrl
-      ? `<a class="btn btn-secondary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnLive)} ↗</a>`
+    const liveUrl = resolveLiveUrl(project);
+    const liveLabel = resolveLiveLabel(project, t);
+    const badgeText = resolveBadge(project, lang);
+
+    const liveBtn = liveUrl
+      ? `<a class="btn btn-secondary" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(liveLabel)} ↗</a>`
       : "";
+
+    const previewsHtml =
+      project.previews && project.previews.length
+        ? `
+      <div class="modal-section">
+        <h4>${escapeHtml(t.modalPreviewHeading)}</h4>
+        <div class="modal-previews">
+          ${project.previews
+            .map(
+              (img) => `
+            <a class="preview-figure" href="${img.src}" target="_blank" rel="noopener noreferrer">
+              <img class="preview-img" src="${img.src}" alt="${escapeHtml(img.caption[lang])}" loading="lazy" onerror="this.closest('.preview-figure').remove()" />
+              <div class="preview-caption">${escapeHtml(img.caption[lang])}</div>
+            </a>`
+            )
+            .join("")}
+        </div>
+      </div>`
+        : "";
 
     container.innerHTML = `
       <div class="modal-head">
         <div>
-          <span class="project-cat">${escapeHtml(project.catLabel[lang])} · ${escapeHtml(project.badge[lang])}</span>
+          <span class="project-cat">${escapeHtml(project.catLabel[lang])} · ${escapeHtml(badgeText)}</span>
           <h3 class="modal-title" id="project-modal-title">${escapeHtml(project.title[lang])}</h3>
           <p class="modal-subtitle">${escapeHtml(project.desc[lang])}</p>
         </div>
@@ -387,6 +481,8 @@
         </ul>
       </div>
 
+      ${previewsHtml}
+
       <div class="modal-section">
         <h4>${escapeHtml(t.modalStackHeading)}</h4>
         <div class="tag-row">
@@ -397,10 +493,19 @@
       <div class="modal-actions">
         <a class="btn btn-primary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.btnRepo)} ↗</a>
         ${liveBtn}
+        <button type="button" id="modal-copy-link-btn" class="btn btn-ghost">${escapeHtml(t.btnCopyLink)}</button>
       </div>`;
 
     const closeBtn = document.getElementById("modal-close-btn");
-    if (closeBtn) closeBtn.addEventListener("click", closeProjectModal);
+    if (closeBtn) closeBtn.addEventListener("click", () => closeProjectModal(true));
+
+    const copyLinkBtn = document.getElementById("modal-copy-link-btn");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}${state.lang === "zh" ? "?lang=zh" : ""}#project=${project.id}`;
+        copyText(shareUrl, t.toastLinkCopied);
+      });
+    }
   }
 
   function showToast(msg) {
@@ -412,14 +517,13 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  async function copyEmail() {
-    const msg = DATA.ui[state.lang].toastCopied;
+  async function copyText(text, successMsg) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(EMAIL);
+        await navigator.clipboard.writeText(text);
       } else {
         const tmp = document.createElement("textarea");
-        tmp.value = EMAIL;
+        tmp.value = text;
         tmp.style.position = "fixed";
         tmp.style.opacity = "0";
         document.body.appendChild(tmp);
@@ -427,10 +531,14 @@
         document.execCommand("copy");
         document.body.removeChild(tmp);
       }
-      showToast(msg);
+      showToast(successMsg);
     } catch (_) {
-      showToast(EMAIL);
+      showToast(text);
     }
+  }
+
+  function copyEmail() {
+    copyText(EMAIL, DATA.ui[state.lang].toastCopied);
   }
 
   function updateLocalClock() {
@@ -448,6 +556,19 @@
       el.textContent = `${fmt.format(now)} MYT (UTC+8)`;
     } catch (_) {
       el.textContent = "UTC+8 (MYT)";
+    }
+  }
+
+  async function loadLiveReleases() {
+    try {
+      const res = await fetch("./releases.json", { cache: "no-cache" });
+      if (!res.ok) return;
+      state.liveMeta = await res.json();
+      renderOverview();
+      renderProjects();
+      if (state.activeProjectId) renderModalContent();
+    } catch (_) {
+      /* gracefully fall back to static data.js */
     }
   }
 
@@ -485,15 +606,17 @@
     const backdrop = document.getElementById("project-modal-backdrop");
     if (backdrop) {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeProjectModal();
+        if (e.target === backdrop) closeProjectModal(true);
       });
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && state.activeProjectId) {
-        closeProjectModal();
+        closeProjectModal(true);
       }
     });
+
+    window.addEventListener("hashchange", checkDeepLinkHash);
 
     if (window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -512,6 +635,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
     renderAll();
+    checkDeepLinkHash();
+    loadLiveReleases();
     updateLocalClock();
     setInterval(updateLocalClock, 1000);
   });

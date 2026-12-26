@@ -1,0 +1,35 @@
+{
+  "updatedAt": "2026-12-26T13:50:00Z",
+  "repos": {
+    "LedgerFlow": {
+      "stars": 0,
+      "latestRelease": null,
+      "releaseUrl": null
+    },
+    "HirePilot": {
+      "stars": 0,
+      "latestRelease": null,
+      "releaseUrl": null
+    },
+    "deai": {
+      "stars": 1,
+      "latestRelease": "v3.0.0",
+      "releaseUrl": "https://github.com/pingwenchao/deai/releases/tag/v3.0.0"
+    },
+    "doraemon-ai": {
+      "stars": 0,
+      "latestRelease": "v1.0.0",
+      "releaseUrl": "https://github.com/pingwenchao/doraemon-ai/releases/tag/v1.0.0"
+    },
+    "Group2_SpendWise": {
+      "stars": 0,
+      "latestRelease": "v3.0.1",
+      "releaseUrl": "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1"
+    },
+    "CCS4406_Group_Project_Tmall": {
+      "stars": 0,
+      "latestRelease": null,
+      "releaseUrl": null
+    }
+  }
+}
