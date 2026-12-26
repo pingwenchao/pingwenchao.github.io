@@ -74,9 +74,9 @@ window.PORTFOLIO_DATA = {
         {
           repo: "SpendWise",
           repoName: "Group2_SpendWise",
-          note: "Mint Aura v3 UI, TTS & quota fixes, automated Release APK",
-          tag: "v3.0.1",
-          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
+          note: "Apple Wallet emerald icon, Mint Aura polish, clear quota labels & Release APK",
+          tag: "v3.0.2",
+          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.2",
         },
         {
           repo: "Doraemon AI",
@@ -192,9 +192,9 @@ window.PORTFOLIO_DATA = {
         {
           repo: "SpendWise",
           repoName: "Group2_SpendWise",
-          note: "Mint Aura v3 界面、TTS 与配额修复、自动发布 APK",
-          tag: "v3.0.1",
-          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
+          note: "Apple Wallet 翡翠绿图标、Mint Aura 细节打磨、配额清晰化与自动发版 APK",
+          tag: "v3.0.2",
+          href: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.2",
         },
         {
           repo: "Doraemon AI",
@@ -457,9 +457,9 @@ window.PORTFOLIO_DATA = {
       category: "apps",
       layout: "third",
       repoUrl: "https://github.com/pingwenchao/Group2_SpendWise",
-      liveUrl: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.1",
+      liveUrl: "https://github.com/pingwenchao/Group2_SpendWise/releases/tag/v3.0.2",
       liveType: "release",
-      badge: { en: "v3.0.1 · APK CI", zh: "v3.0.1 · 自动发版" },
+      badge: { en: "v3.0.2 · APK CI", zh: "v3.0.2 · 自动发版" },
       catLabel: { en: "Mobile · Fintech", zh: "移动应用 · 个人财务" },
       title: { en: "SpendWise", zh: "SpendWise 离线优先学生财务应用" },
       desc: {
@@ -467,8 +467,8 @@ window.PORTFOLIO_DATA = {
         zh: "离线优先的 Flutter 学生财务与小票管理应用，基于 SQLite 本地主库 + Firebase 云同步，内置 Gemini 2.5 Flash AI 顾问与家庭群组 AA 分账。",
       },
       proof: {
-        en: "v3.0.1 · 8 Currencies · Gemini Receipt OCR · Auto Release APK CI",
-        zh: "v3.0.1 · 8 国货币 · Gemini 小票识别 · 自动发布 Release APK",
+        en: "v3.0.2 · 8 Currencies · Gemini Receipt OCR · Auto Release APK CI",
+        zh: "v3.0.2 · 8 国货币 · Gemini 小票识别 · 自动发布 Release APK",
       },
       tags: ["Flutter", "Dart", "SQLite", "Firebase", "Gemini 2.5", "GitHub Actions"],
       details: {
@@ -479,7 +479,7 @@ window.PORTFOLIO_DATA = {
             "<strong>Collaborative Finance & Release Automation:</strong> Real-time Family Groups with hardened Firestore rules, AA bill splitting, 8-currency FX, Mint Aura v3 UI, and 2-stage CI publishing versioned APKs.",
           ],
           outcomes: [
-            "Shipped <strong>v3.0.1</strong> with unified icons, navigation-aware TTS stop, BYOK UID fix, and automated Release APK CI.",
+            "Shipped <strong>v3.0.2</strong> with Apple Wallet emerald icon, simplified 2-button header, clear quota labels, Mint Aura polish, and automated Release APK CI.",
             "Accessible Text-to-Speech monthly summaries and multi-currency export (CSV / PDF).",
           ],
         },
@@ -490,7 +490,7 @@ window.PORTFOLIO_DATA = {
             "<strong>协作分账与自动化发布：</strong>实时家庭群组与加固 Firestore 规则、AA 账单分摊、8 币种汇率换算、Mint Aura v3 视觉设计，以及两阶段 CI 自动打包发布版本化 APK。",
           ],
           outcomes: [
-            "已迭代至 <strong>v3.0.1</strong>，修复切页语音停止与 BYOK UID 隔离，CI/CD 自动分发 Release APK。",
+            "已迭代至 <strong>v3.0.2</strong>，升级 Apple Wallet 翡翠绿图标、双按钮顶栏、清晰配额标签与 Mint Aura 细节打磨，CI/CD 自动分发 Release APK。",
             "支持无障碍月度语音财务播报（TTS）与多币种 CSV / PDF 导出。",
           ],
         },
