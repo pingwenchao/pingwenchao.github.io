@@ -546,6 +546,15 @@ window.PORTFOLIO_DATA = {
 
   archive: [
     {
+      name: "CCS4600-Mini-Project-Group7-LFB",
+      url: "https://github.com/228163-Leo/CCS4600-Mini-Project-Group7-LFB",
+      lang: "Jupyter / Python",
+      desc: {
+        en: "London Fire Brigade 6-min SLA-breach prediction & demand projection — Ch6 baseline modeling, leakage/SMOTE ablations, and IF-THEN rule mining (PR #21).",
+        zh: "伦敦消防局（LFB）6 分钟 SLA 违约预测与需求预测小组项目，负责 Ch 6 基准建模、数据泄露/SMOTE 消融与 IF-THEN 规则挖掘（PR #21）。",
+      },
+    },
+    {
       name: "hire-candidate-grabber",
       url: "https://github.com/pingwenchao/hire-candidate-grabber",
       lang: "JavaScript",
